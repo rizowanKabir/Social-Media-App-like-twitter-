@@ -1,0 +1,27 @@
+{% extends "layout.html" %}
+
+{% block title %}
+Hello I am Rizowan
+{% endblock %}
+ 
+{% block content %} 
+<h1 class="text-center mt-4">Welcome to the Django project</h1>
+<a class="btn btn-primary mb-4" href="{% url 'One_create' %}">Create a tweet</a>
+<div class="container row gap-3">
+    {% for one in Ones %}
+    <div class="card" style="width: 18rem;">
+  <img src="{{one.photo.url}}" class="card-img-top" alt="..."> <!-- (one/One photo url) -->
+
+  <div class="card-body">
+    <h5 class="card-title">{{one.user.username}}</h5>
+    <p class="card-text">{{one.text}}</p>
+    {% if one.user == user %}
+    <a href="{% url 'One_edit' one.id %}" class="btn btn-primary">Edit</a>
+    <a href="{% url 'One_delete' one.id %}" class="btn btn-danger">Delete</a>
+    {% endif %}
+  </div>
+</div>
+    {% endfor %} 
+</div>
+
+{% endblock %}
